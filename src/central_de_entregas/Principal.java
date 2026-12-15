@@ -31,7 +31,7 @@ public class Principal {
             System.out.println("7 - Consultar clientes");
             System.out.println("8 - Consultar entregadores");
             System.out.println("9 - Remover cadastro");
-            System.out.println("10 - Relatorios");
+            System.out.println("10 - Relatorio");
             System.out.println("0 - Sair");
 
             System.out.println("\nEscolha uma opcao:");
@@ -76,7 +76,7 @@ public class Principal {
                     break;
 
                 case 10:
-                    System.out.println("Relatorios ainda nao implementados.");
+                    gerarRelatorio();
                     break;
 
                 case 0:
@@ -93,7 +93,6 @@ public class Principal {
     }
 
     // CADASTRAR CLIENTE
-
     public static void cadastrarCliente() {
 
         if (Cliente.getCont() < cliente.length) {
@@ -641,7 +640,7 @@ public class Principal {
             return;
         }
 
-        // Liberando o entregador, caso exista um associado
+        // Liberando o entregador, caso exista um associado ao pedido
         if (pedidos[posicao].getEntregador() != null) {
                 pedidos[posicao].getEntregador().setDisponivel(true);
         }
@@ -660,4 +659,38 @@ public class Principal {
 
         System.out.println("Pedido removido com sucesso!");
     }
+    
+    public static void gerarRelatorio(){
+        
+        int pendentes = 0;
+        int emTransito = 0;
+        int entregues = 0;
+        double totalFretes = 0;
+
+        for (int i = 0; i < Pedido.getCont(); i++) {
+
+                if (pedido[i].getStatus().equals("Pendente")) {
+                        pendentes++;
+                }
+                
+                else if (pedido[i].getStatus().equals("Pedido em transito")) {
+                        emTransito++;
+                }
+        
+                else if (pedido[i].getStatus().equals("Pedido entregue")) {
+                        entregues++;
+                }
+
+        totalFretes += pedido[i].getFrete();
+    }
+
+        System.out.println("\n========== RELATORIO DE ENTREGAS ==========");
+        System.out.println("Pedidos pendentes: " + pendentes);
+        System.out.println("Pedidos em transito: " + emTransito);
+        System.out.println("Pedidos entregues: " + entregues);
+        System.out.println("Total de fretes: R$ " + totalFretes);
+        System.out.println("===========================================");
+
+    }
 }
+
