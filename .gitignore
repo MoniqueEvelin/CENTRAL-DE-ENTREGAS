@@ -1,0 +1,9 @@
+# Arquivos gerados pela compilacao
+/build/
+/dist/
+
+# Arquivos temporarios
+*.class
+
+# Configuracoes particulares do NetBeans
+/nbproject/private/
