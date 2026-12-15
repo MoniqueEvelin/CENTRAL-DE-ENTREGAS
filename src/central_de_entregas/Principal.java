@@ -93,6 +93,7 @@ public class Principal {
     }
 
     // CADASTRAR CLIENTE
+
     public static void cadastrarCliente() {
 
         if (Cliente.getCont() < cliente.length) {
@@ -453,7 +454,16 @@ public class Principal {
                 System.out.println("Modalidade: Programada");
 }
             System.out.println("Status: " + pedido[i].getStatus());
-            System.out.println("Frete: R$ " + pedido[i].getFrete());
+            
+            double frete = pedido[i].getFrete();
+
+            double desconto = pedido[i].getCliente().calculaDesconto(pedido[i]);
+
+            double valorFinal = frete - desconto;
+
+            System.out.println("Frete: R$ " + frete);
+            System.out.println("Desconto: R$ " + desconto);
+            System.out.println("Valor final: R$ " + valorFinal);
 
             if (pedido[i].getEntregador() != null) {
 
@@ -681,7 +691,10 @@ public class Principal {
                         entregues++;
                 }
 
-        totalFretes += pedido[i].getFrete();
+        double frete = pedido[i].getFrete();
+        double desconto = pedido[i].getCliente().calculaDesconto(pedido[i]);
+
+        totalFretes += frete - desconto;
     }
 
         System.out.println("\n========== RELATORIO DE ENTREGAS ==========");
@@ -693,4 +706,3 @@ public class Principal {
 
     }
 }
-
